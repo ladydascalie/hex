@@ -15,7 +15,7 @@ tiers are first-class, and nothing may hard-code a tier-specific colour.
 | Links, info, focus | speculum periwinkle `#7B8CAB` | `--link` |
 | Danger | chest oxblood `#54140A` | `--danger` |
 | Warn | bill amber `#E0A94C` (derived) | `--warn` |
-| Code syntax | terminal derivations | `--code-keyword`, `--code-string`, `--code-number`, `--code-function`, `--code-type`, `--code-comment` |
+| Code syntax | constants, host-mappable | `--code-comment`, `--code-keyword`, `--code-string`, `--code-number`, `--code-function`, `--code-type`, `--code-operator`, `--code-variable` |
 
 Rules:
 
@@ -24,9 +24,10 @@ Rules:
   never confused.
 - Code surfaces stay dark in both tiers. Use the constant `--code-*` tokens
   inside a code block; a tier role there renders dark on dark in the light tier.
-- The syntax hues are constants for the same reason: keyword plum, string
-  green, number amber, function periwinkle, type teal, comment grey. They are
-  hex's highlighter mapping, and a host may map them differently.
+- The syntax hues are constants for the same reason: comment lavender grey,
+  keyword sage green, string leaf green, number bill amber, function
+  periwinkle, type pale periwinkle, operator lavender, variable near-white.
+  They are hex's highlighter mapping, and a host may map them differently.
 - Motion and shadows have tokens (`--duration-*`, `--ease`, `--shadow-*`). Do
   not invent values.
 
