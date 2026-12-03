@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hex: design language primer</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--primer-accent:var(--accent-strong)}
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:40px 28px 56px; background:var(--bg); color:var(--text);
+    font:var(--text-sm)/var(--leading-normal) var(--font-sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:940px; margin:0 auto}
+  header{
+    border-bottom:2px solid var(--accent); padding-bottom:var(--space-3);
+    margin-bottom:var(--space-5); display:flex; gap:var(--space-4); align-items:flex-start;
+  }
+  header > div{flex:1}
+  .kicker{
+    font:600 var(--text-2xs)/1 var(--font-mono);
+    letter-spacing:.14em; text-transform:uppercase; color:var(--primer-accent);
+  }
+  h1{font-size:var(--text-xl); line-height:var(--leading-tight); margin:var(--space-2) 0 var(--space-1); letter-spacing:-.01em}
+  .tag{color:var(--muted); font-size:var(--text-xs); max-width:64ch; margin:0}
+  button{
+    font:var(--text-2xs)/1 var(--font-mono); color:var(--text);
+    background:var(--surface); border:1px solid var(--border-strong);
+    border-radius:var(--radius-sm); padding:var(--ctrl-pad-y) var(--space-2);
+    cursor:pointer; white-space:nowrap;
+  }
+  button:hover{background:var(--row-hover)}
+  h2{
+    font:600 var(--text-2xs)/1 var(--font-mono); letter-spacing:.12em; text-transform:uppercase;
+    color:var(--nav-muted); margin:var(--space-5) 0 var(--space-2);
+    padding-bottom:var(--space-1); border-bottom:1px solid var(--border);
+  }
+  h3{font:600 var(--text-2xs)/1.4 var(--font-mono); letter-spacing:.06em; color:var(--muted);
+     margin:var(--space-3) 0 var(--space-1); text-transform:uppercase}
+  p{margin:0 0 var(--space-2); max-width:76ch}
+  a{color:var(--link); text-decoration:none; border-bottom:1px solid var(--border-strong)}
+  code{font:var(--text-2xs)/1 var(--font-mono); color:var(--text); background:var(--surface-2); padding:2px 5px; border-radius:var(--radius-sm)}
+  .lead{font-size:var(--text-base); color:var(--text)}
+  .lead strong{color:var(--primer-accent); font-weight:600}
+  .note{font-size:var(--text-2xs); color:var(--muted); margin-top:var(--space-1)}
+
+  /* palette */
+  .swatches{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:var(--space-1); margin:var(--space-1) 0 var(--space-1)}
+  .sw{border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; background:var(--surface)}
+  .sw .chip{height:34px; background:linear-gradient(var(--t),var(--t)),var(--surface)}
+  .sw .meta{padding:var(--space-1) var(--space-2); min-height:46px; font:var(--text-2xs)/1.35 var(--font-mono)}
+  .sw .name{color:var(--text); display:block; word-break:break-all}
+  .sw .hex{color:var(--nav-muted); letter-spacing:.02em}
+
+  /* seeds */
+  .seeds{display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:var(--space-1); margin-top:var(--space-2)}
+  .seed{display:flex; gap:var(--space-2); align-items:center; font-size:var(--text-2xs)}
+  .dot{width:22px; height:22px; border-radius:var(--radius-sm); flex:0 0 auto; border:1px solid var(--border-strong)}
+  .seed b{display:block; font:600 var(--text-2xs)/1.3 var(--font-sans)}
+  .seed span{color:var(--nav-muted); font:var(--text-2xs)/1.3 var(--font-mono)}
+
+  /* table */
+  table{width:100%; border-collapse:collapse; font-size:var(--text-2xs)}
+  th,td{text-align:left; padding:var(--space-1) var(--space-2); border-bottom:1px solid var(--border); vertical-align:top}
+  th{font:600 var(--text-2xs)/1 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--nav-muted)}
+  td:first-child{color:var(--text); font-weight:600; white-space:nowrap}
+  td.file{font:var(--text-2xs)/1.4 var(--font-mono); color:var(--muted); word-break:break-all}
+  td.cav{color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+
+  /* lists */
+  ul{margin:0 0 var(--space-2); padding-left:var(--space-4); max-width:78ch}
+  li{margin:0 0 var(--space-1)}
+  li::marker{color:var(--primer-accent)}
+  .warnbox{border-left:3px solid var(--warn); background:var(--surface); padding:var(--space-2) var(--space-3); border-radius:0 var(--radius-md) var(--radius-md) 0; margin:var(--space-3) 0}
+  .warnbox p{margin:0; font-size:var(--text-xs)}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:0 var(--space-5)}
+
+  /* type specimen */
+  .specimen{border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface); padding:var(--space-3); margin:var(--space-2) 0}
+  .specimen + .specimen{margin-top:var(--space-1)}
+  .specimen .label{font:600 var(--text-2xs)/1 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--nav-muted); display:block; margin-bottom:var(--space-2)}
+  .display{font-size:var(--text-2xl); line-height:var(--leading-tight); letter-spacing:-.01em}
+  .mono{font-family:var(--font-mono); font-weight:var(--mono-weight); font-size:var(--text-sm)}
+  .shade{font-family:var(--font-shade); font-size:var(--text-lg); letter-spacing:.08em}
+  .measure{
+    max-width:var(--measure); border-right:1px solid var(--accent);
+    padding-right:var(--space-2); font-size:var(--text-xs); color:var(--muted);
+  }
+
+  /* spacing */
+  .spacing{display:grid; grid-template-columns:92px 1fr 56px; gap:var(--space-1) var(--space-2); align-items:center; font:var(--text-2xs)/1 var(--font-mono); color:var(--muted)}
+  .spacing .bar{height:12px; background:var(--accent-lt); border:1px solid var(--accent); border-radius:2px}
+  .spacing .n{color:var(--nav-muted)}
+
+  /* shape */
+  .shape{display:flex; flex-wrap:wrap; gap:var(--space-3); margin:var(--space-2) 0}
+  .shape .box{width:92px; height:44px; background:var(--surface-2); border:1px solid var(--border-strong); display:flex; align-items:end; padding:var(--space-1); font:var(--text-2xs)/1 var(--font-mono); color:var(--nav-muted)}
+  .ctl{display:inline-block; background:var(--accent); color:var(--on-accent); border-radius:var(--radius-sm); padding:var(--ctrl-pad-y) var(--space-3); font:var(--text-2xs)/1 var(--font-sans); font-weight:600}
+  .badge{font:var(--text-2xs)/1 var(--font-mono); color:var(--muted)}
+  .shadow-demo{display:flex; gap:var(--space-4); flex-wrap:wrap; margin:var(--space-2) 0}
+  .shadow-demo div{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); font:var(--text-2xs)/1 var(--font-mono); color:var(--muted)}
+
+  footer{margin-top:var(--space-5); padding-top:var(--space-3); border-top:1px solid var(--border); font:var(--text-2xs)/1.6 var(--font-mono); color:var(--nav-muted)}
+  @media (max-width:700px){
+    .two{grid-template-columns:1fr}
+    body{padding:var(--space-5) var(--space-4) var(--space-6)}
+    header{flex-direction:column}
+  }
+  @media print{
+    @page{size:A4; margin:10mm}
+    body{padding:0; font-size:9pt}
+    main{max-width:none}
+    .sw .chip,.dot,.spacing .bar,.ctl{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    h1{font-size:20pt} h2{font-size:8pt} table{font-size:7.5pt}
+    td.file,td.cav{font-size:7pt}
+    button{display:none}
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div>
+    <div class="kicker">hex: design language primer</div>
+    <h1>One token layer, two tiers, no decoration</h1>
+    <p class="tag">hex is the Runbooks design language, published as its own artifact. Colour, type,
+    spacing, shape, shadow and motion leave as custom properties, with the fonts beside them. A host
+    pins a tag and encodes the roles its own way.</p>
+  </div>
+  <button id="tier" type="button">light tier</button>
+</header>
+
+<section>
+  <h2>What it is</h2>
+  <p class="lead"><strong>One source:</strong> <code>tokens.css</code>. It carries values only.
+  There are no class names, no components, no JavaScript and no framework. A host maps the roles onto
+  its own surfaces, and the rules that bind the host live in <code>DESIGN.md</code>.</p>
+  <p>The dark tier sits on <code>:root</code>, so a host needs no attribute for it. The light tier
+  answers <code>html[data-theme="light"]</code>, and also <code>body[data-md-color-scheme="default"]</code>, the hook Material writes, so a Material
+  site needs no shim. Both tiers are first class.</p>
+  <p>This page is styled with the tokens it documents. Every hex value below is read from
+  <code>tokens.css</code> at load and again after a tier switch, so the primer cannot drift from the
+  values it shows. Open the file from the repository root so <code>tokens.css</code> and
+  <code>fonts/</code> resolve.</p>
+</section>
+
+<section>
+  <h2>The palette</h2>
+  <p>The tokens are roles, not decoration: a surface, a border, an accent, a status. The names below
+  are the whole colour contract.</p>
+
+  <h3>Surfaces and chrome</h3>
+  <div class="swatches">
+    <div class="sw" data-token="--bg"><div class="chip" style="--t:var(--bg)"></div><div class="meta"><span class="name">--bg</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-bg"><div class="chip" style="--t:var(--nav-bg)"></div><div class="meta"><span class="name">--nav-bg</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--surface"><div class="chip" style="--t:var(--surface)"></div><div class="meta"><span class="name">--surface</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--surface-2"><div class="chip" style="--t:var(--surface-2)"></div><div class="meta"><span class="name">--surface-2</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--row-hover"><div class="chip" style="--t:var(--row-hover)"></div><div class="meta"><span class="name">--row-hover</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--row-sel"><div class="chip" style="--t:var(--row-sel)"></div><div class="meta"><span class="name">--row-sel</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-text"><div class="chip" style="--t:var(--nav-text)"></div><div class="meta"><span class="name">--nav-text</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-muted"><div class="chip" style="--t:var(--nav-muted)"></div><div class="meta"><span class="name">--nav-muted</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-border"><div class="chip" style="--t:var(--nav-border)"></div><div class="meta"><span class="name">--nav-border</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-hover"><div class="chip" style="--t:var(--nav-hover)"></div><div class="meta"><span class="name">--nav-hover</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-active-bg"><div class="chip" style="--t:var(--nav-active-bg)"></div><div class="meta"><span class="name">--nav-active-bg</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--nav-active-text"><div class="chip" style="--t:var(--nav-active-text)"></div><div class="meta"><span class="name">--nav-active-text</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--border"><div class="chip" style="--t:var(--border)"></div><div class="meta"><span class="name">--border</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--border-strong"><div class="chip" style="--t:var(--border-strong)"></div><div class="meta"><span class="name">--border-strong</span><span class="hex"></span></div></div>
+  </div>
+
+  <h3>Text, brand and status</h3>
+  <div class="swatches">
+    <div class="sw" data-token="--text"><div class="chip" style="--t:var(--text)"></div><div class="meta"><span class="name">--text</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--muted"><div class="chip" style="--t:var(--muted)"></div><div class="meta"><span class="name">--muted</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--accent"><div class="chip" style="--t:var(--accent)"></div><div class="meta"><span class="name">--accent</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--accent-strong"><div class="chip" style="--t:var(--accent-strong)"></div><div class="meta"><span class="name">--accent-strong</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--accent-lt"><div class="chip" style="--t:var(--accent-lt)"></div><div class="meta"><span class="name">--accent-lt</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--on-accent"><div class="chip" style="--t:var(--on-accent)"></div><div class="meta"><span class="name">--on-accent</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--link"><div class="chip" style="--t:var(--link)"></div><div class="meta"><span class="name">--link</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--success"><div class="chip" style="--t:var(--success)"></div><div class="meta"><span class="name">--success</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--warn"><div class="chip" style="--t:var(--warn)"></div><div class="meta"><span class="name">--warn</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--danger"><div class="chip" style="--t:var(--danger)"></div><div class="meta"><span class="name">--danger</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--tip-bg"><div class="chip" style="--t:var(--tip-bg)"></div><div class="meta"><span class="name">--tip-bg</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--tip-text"><div class="chip" style="--t:var(--tip-text)"></div><div class="meta"><span class="name">--tip-text</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--tip-border"><div class="chip" style="--t:var(--tip-border)"></div><div class="meta"><span class="name">--tip-border</span><span class="hex"></span></div></div>
+  </div>
+
+  <h3>Code surfaces: constants, not roles</h3>
+  <div class="swatches">
+    <div class="sw" data-token="--code-bg"><div class="chip" style="--t:var(--code-bg)"></div><div class="meta"><span class="name">--code-bg</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-border"><div class="chip" style="--t:var(--code-border)"></div><div class="meta"><span class="name">--code-border</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-text"><div class="chip" style="--t:var(--code-text)"></div><div class="meta"><span class="name">--code-text</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-var-filled"><div class="chip" style="--t:var(--code-var-filled)"></div><div class="meta"><span class="name">--code-var-filled</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-var-secret"><div class="chip" style="--t:var(--code-var-secret)"></div><div class="meta"><span class="name">--code-var-secret</span><span class="hex"></span></div></div>
+  </div>
+  <p class="note">The code constants keep their value in both tiers. A command reads the same on a
+  night shift and on a printed page. A theme role inside a code block would render dark on dark.</p>
+</section>
+
+<section>
+  <h2>Where the colours come from</h2>
+  <p>The palette is seeded from a mallard. The bird supplies the brand, the dark neutrals and the
+  status hues. Every seed takes a role; none of them becomes a second accent.</p>
+  <div class="seeds">
+    <div class="seed"><div class="dot" style="background:#3D6756"></div><div><b>Head green</b><span>#3D6756 brand</span></div></div>
+    <div class="seed"><div class="dot" style="background:#363341"></div><div><b>Wing slate</b><span>#363341 surfaces</span></div></div>
+    <div class="seed"><div class="dot" style="background:#ACAFC4"></div><div><b>Neck lavender</b><span>#ACAFC4 text</span></div></div>
+    <div class="seed"><div class="dot" style="background:#7B8CAB"></div><div><b>Speculum periwinkle</b><span>#7B8CAB links</span></div></div>
+    <div class="seed"><div class="dot" style="background:#54140A"></div><div><b>Chest oxblood</b><span>#54140A danger</span></div></div>
+    <div class="seed"><div class="dot" style="background:#E0A94C"></div><div><b>Bill amber</b><span>#E0A94C warn, derived</span></div></div>
+  </div>
+  <div class="warnbox"><p><b>Status is never the brand.</b> Green means done first. The brand green
+  appears as <code>--accent</code> for structure and focus, and as <code>--accent-strong</code> for
+  emphasis. A passing check, a destructive badge and a link each get their own role.</p></div>
+</section>
+
+<section>
+  <h2>Typography</h2>
+  <p>One sans for UI and prose, one mono for commands and identifiers, both self-hosted, variable and
+  from the same family: <b>Atkinson Hyperlegible Next</b> and <b>Atkinson Hyperlegible Mono</b>, SIL
+  OFL. The same design doctrine, so the two agree instead of merely coexisting.</p>
+  <div class="specimen">
+    <span class="label">Atkinson Hyperlegible Next, --font-sans</span>
+    <div class="display">Runbooks are read under duress.</div>
+    <p style="margin:var(--space-1) 0 0">A body line at <code>--text-sm</code>. Titles lead with the
+    symptom, not the mechanism. Instructions are short and imperative.</p>
+  </div>
+  <div class="specimen">
+    <span class="label">Atkinson Hyperlegible Mono, --font-mono</span>
+    <div class="mono">systemctl restart nginx.service --now  Il1 O0 5S rn m</div>
+    <p class="note" style="margin-top:var(--space-1)">Code weight is <code data-token="--mono-weight"></code>.
+    Light on dark strokes read thinner, so code sits above regular. A bold-code preference moves it to
+    600, and the sans stays at 400.</p>
+  </div>
+  <div class="specimen">
+    <span class="label">Shade Mono, --font-shade</span>
+    <div class="shade">░▒▓ ─│┌┐└┘├┤</div>
+    <p class="note" style="margin-top:var(--space-1)">A pinned subset of Noto Sans Mono covering box
+    drawing and shade blocks, which Atkinson lacks. A rail, a terminal grid and a shade mark render
+    identically on every machine instead of falling back to the OS.</p>
+  </div>
+  <p>The type scale runs from <code>--text-2xs</code> to <code>--text-2xl</code>, and every step is
+  multiplied by <code>--text-scale</code>. A reading-size preference moves that one number, so
+  spacing and structural sizes stay put. Prose caps at <code>--measure</code>; tables and code keep
+  the column.</p>
+  <p class="measure">This paragraph is capped at <code>var(--measure)</code>. A reference page stays
+  readable at ultrawide widths, and the eye keeps a fixed line to return to.</p>
+</section>
+
+<section>
+  <h2>Shape, spacing and density</h2>
+  <p>Spacing comes from one scale. No raw pixel in a margin, a padding or a gap.
+  <code>--space-hair</code> is the sub-scale gap below <code>--space-1</code>.</p>
+  <div class="spacing">
+    <span>--space-hair</span><span class="bar" style="width:var(--space-hair)"></span><span class="n" data-token="--space-hair"></span>
+    <span>--space-1</span><span class="bar" style="width:var(--space-1)"></span><span class="n" data-token="--space-1"></span>
+    <span>--space-2</span><span class="bar" style="width:var(--space-2)"></span><span class="n" data-token="--space-2"></span>
+    <span>--space-3</span><span class="bar" style="width:var(--space-3)"></span><span class="n" data-token="--space-3"></span>
+    <span>--space-4</span><span class="bar" style="width:var(--space-4)"></span><span class="n" data-token="--space-4"></span>
+    <span>--space-5</span><span class="bar" style="width:var(--space-5)"></span><span class="n" data-token="--space-5"></span>
+    <span>--space-6</span><span class="bar" style="width:var(--space-6)"></span><span class="n" data-token="--space-6"></span>
+    <span>--space-7</span><span class="bar" style="width:var(--space-7)"></span><span class="n" data-token="--space-7"></span>
+  </div>
+  <div class="shape">
+    <div class="box" style="border-radius:var(--radius-sm)">--radius-sm</div>
+    <div class="box" style="border-radius:var(--radius-md)">--radius-md</div>
+    <div class="box" style="border-radius:var(--radius-lg)">--radius-lg</div>
+    <div><span class="ctl">Control</span><p class="note">Height from <code>--ctrl-pad-y</code>, so a button, an input and a select line up.</p></div>
+    <div><span class="badge">[ label ]</span><p class="note">Badges are bracketed, never filled pills. Tickboxes are square.</p></div>
+  </div>
+  <div class="shadow-demo">
+    <div style="box-shadow:var(--shadow-sm)">--shadow-sm</div>
+    <div style="box-shadow:var(--shadow-md)">--shadow-md</div>
+    <div style="box-shadow:var(--shadow-lg)">--shadow-lg</div>
+  </div>
+  <p class="note">Motion is timed, not guessed: <code>--duration-fast</code> is
+  <code data-token="--duration-fast"></code>, <code>--duration-base</code> is
+  <code data-token="--duration-base"></code>, and <code>--ease</code> is
+  <code data-token="--ease"></code>.</p>
+</section>
+
+<section class="two">
+  <div>
+    <h2>The contract</h2>
+    <ul>
+      <li><b>Use the tokens.</b> No raw hex, no raw pixel in margin, padding or gap, no invented
+      duration or shadow.</li>
+      <li><b>Both tiers or neither.</b> Every colour token has a value in each tier, except the code
+      constants.</li>
+      <li><b>Code stays dark.</b> Inside a code block use <code>--code-*</code>, never a theme
+      role.</li>
+      <li><b>Status is not the brand.</b> <code>--success</code>, <code>--warn</code>,
+      <code>--danger</code> and <code>--link</code> are distinct from <code>--accent</code>.</li>
+      <li><b>Name by role.</b> A token named after one component gets copied by the next one.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>To change it</h2>
+    <ul>
+      <li>Decide the role, then change the value in both tiers.</li>
+      <li>Update <code>DESIGN.md</code> in the same commit as the token.</li>
+      <li>Move the version: a changed value is a patch, a new token a minor, a removed or renamed
+      token a major.</li>
+      <li>Tag the commit. A tag is fetched but not edited, so read both tiers on a real surface
+      before it leaves the machine.</li>
+      <li>A host vendors or fetches the tag it pinned, and rebuilds when it moves.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Consuming it</h2>
+  <p>Fetch the pinned tag from the releases, then link the fonts stylesheet first. Both files sit
+  beside a <code>fonts/</code> directory, which <code>fonts.tar.gz</code> unpacks to one.</p>
+  <div class="specimen">
+    <span class="label">HTML</span>
+    <div class="mono" style="font-size:var(--text-2xs); line-height:1.6">
+      &lt;link rel="stylesheet" href="hex/fonts.css"&gt;<br>
+      &lt;link rel="stylesheet" href="hex/tokens.css"&gt;
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Asset</th><th>What it is</th><th>Caveat</th></tr></thead>
+    <tbody>
+      <tr><td>tokens.css</td><td class="file">colour, spacing, sizes, type, radii, shadows, motion</td><td class="cav">Dark tier on <code>:root</code>; light tier on <code>data-theme="light"</code></td></tr>
+      <tr><td>fonts.css</td><td class="file">@font-face for the three families</td><td class="cav">Expects <code>fonts/</code> beside it</td></tr>
+      <tr><td>fonts.tar.gz</td><td class="file">the variable fonts and their licences</td><td class="cav">Unpacks to <code>fonts/</code></td></tr>
+      <tr><td>LICENSE</td><td class="file">FSL-1.1-MIT for the token layer and fonts.css</td><td class="cav">The fonts are SIL OFL, each licence beside its file</td></tr>
+    </tbody>
+  </table>
+  <p class="note">A host may vendor the files instead of fetching at build time, as long as it records
+  the tag it took. A host that needs an extra tier hook adds it in its own stylesheet when it can
+  express the tier from the tokens, and asks hex for one when it cannot.</p>
+</section>
+
+<footer>
+  Sources: tokens.css, fonts.css, DESIGN.md, README.md. Licence: FSL-1.1-MIT for the token layer;
+  SIL OFL for the fonts. Open this file from the repository root.
+  <noscript><br>JavaScript is off, so the hex values and the tier switch stay hidden.</noscript>
+</footer>
+
+</main>
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('tier');
+
+  function read() {
+    const cs = getComputedStyle(root);
+    for (const el of document.querySelectorAll('[data-token]')) {
+      const value = cs.getPropertyValue(el.dataset.token).trim();
+      const out = el.querySelector('.hex');
+      if (out) out.textContent = value; else el.textContent = value;
+    }
+  }
+
+  function setTier(name) {
+    if (name === 'light') root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    btn.textContent = name === 'light' ? 'dark tier' : 'light tier';
+    read();
+  }
+
+  btn.addEventListener('click', () => {
+    setTier(root.dataset.theme === 'light' ? 'dark' : 'light');
+  });
+
+  let beforePrint = null;
+  addEventListener('beforeprint', () => {
+    beforePrint = root.dataset.theme === 'light' ? 'light' : 'dark';
+    setTier('light');
+  });
+  addEventListener('afterprint', () => setTier(beforePrint || 'dark'));
+
+  read();
+</script>
+</body>
+</html>

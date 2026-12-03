@@ -12,6 +12,7 @@ pinned tag.
 | `fonts.css` | the `@font-face` rules for Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and the Shade subset |
 | `fonts/` | the self-hosted variable fonts, latin, each beside its licence |
 | `DESIGN.md` | the contract: what each token means, and what a host may not do |
+| `primer.html` | a one-page primer: the palette, the seeds, the type and the contract, rendered from `tokens.css` |
 | `LICENSE` | FSL-1.1-MIT, for `tokens.css` and `fonts.css` |
 
 ## Consuming it
