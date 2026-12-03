@@ -1,0 +1,83 @@
+# hex: btop theme
+#
+# Palette: the hex dark tokens in tokens.css, the same numbers the other ports
+# carry. The six UI roles come straight from the tokens; plum, teal, the deep
+# gradient starts and the bright tier are muted derivations, marked below.
+#
+# Link this file to ~/.config/btop/themes/hex.theme, then pick it once with
+# color_theme = "hex" in btop.conf.
+
+# Main background, main text and the box chrome
+theme[main_bg]="#17161d" # --bg
+theme[main_fg]="#e9eaf1" # --text
+theme[title]="#e9eaf1" # --text
+theme[hi_fg]="#6aa88d" # --accent-strong
+theme[selected_bg]="#262f33" # selection tint, shared with pi and Zed
+theme[selected_fg]="#e9eaf1" # --text
+theme[inactive_fg]="#3e3e48" # --border-2
+theme[graph_text]="#80849a" # --nav-muted
+theme[meter_bg]="#272633" # --surface-2
+theme[proc_misc]="#7facab" # derived teal
+
+# Box outlines
+theme[cpu_box]="#6aa88d" # --accent-strong
+theme[mem_box]="#9fb0cf" # --link
+theme[net_box]="#b39dcc" # derived plum
+theme[proc_box]="#7facab" # derived teal
+theme[div_line]="#2c2b34" # --border
+
+# Temperature: cool to hot
+theme[temp_start]="#9fb0cf" # --link
+theme[temp_mid]="#e0a94c" # --warn
+theme[temp_end]="#e0705a" # --danger
+
+# CPU: cool to hot
+theme[cpu_start]="#5fa887" # --success
+theme[cpu_mid]="#e0a94c" # --warn
+theme[cpu_end]="#e0705a" # --danger
+
+# Mem/Disk free meter
+theme[free_start]="#3d6756" # --accent
+theme[free_mid]="#5fa887" # --success
+theme[free_end]="#9dc6b7" # bright success, mixed 45% toward --text
+
+# Mem/Disk cached meter
+theme[cached_start]="#626b7f" # link mixed 45% toward --bg
+theme[cached_mid]="#9fb0cf" # --link
+theme[cached_end]="#c0cade" # bright link
+
+# Mem/Disk available meter
+theme[available_start]="#866737" # warn mixed 45% toward --bg
+theme[available_mid]="#e0a94c" # --warn
+theme[available_end]="#e4c696" # bright warn
+
+# Mem/Disk used meter
+theme[used_start]="#6d607d" # plum mixed 45% toward --bg
+theme[used_mid]="#e0705a" # --danger
+theme[used_end]="#e4a79e" # bright danger
+
+# Download graph
+theme[download_start]="#50686b" # teal mixed 45% toward --bg
+theme[download_mid]="#7facab" # derived teal
+theme[download_end]="#afc8ca" # bright cyan
+
+# Upload graph
+theme[upload_start]="#6d607d" # plum mixed 45% toward --bg
+theme[upload_mid]="#b39dcc" # derived plum
+theme[upload_end]="#cbc0dd" # bright plum
+
+# Process box gradient for threads, mem and cpu usage
+theme[process_start]="#5fa887" # --success
+theme[process_mid]="#e0a94c" # --warn
+theme[process_end]="#e0705a" # --danger
+
+# Process box banners. One foreground for all three, so it must read on each
+# background: --bg clears 7:1 on warn, link and plum.
+theme[proc_pause_bg]="#e0a94c" # --warn
+theme[proc_follow_bg]="#9fb0cf" # --link
+theme[proc_banner_bg]="#b39dcc" # derived plum
+theme[proc_banner_fg]="#17161d" # --bg
+
+# Followed process row
+theme[followed_bg]="#3d6756" # --accent
+theme[followed_fg]="#e9eaf1" # --text

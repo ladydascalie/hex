@@ -1,0 +1,63 @@
+# hex: Alacritty theme
+#
+# Derived from the hex dark palette (tokens.css). Six UI roles come straight
+# from the tokens; the terminal-only slots tokens.css does not publish (magenta,
+# cyan, peach, and the bright tier) are muted derivations and are marked below.
+
+[colors.primary]
+background = "#17161d" # --bg
+foreground = "#e9eaf1" # --text
+dim_foreground = "#80849a" # --nav-muted
+bright_foreground = "#e9eaf1" # --text
+
+[colors.cursor]
+text = "#17161d"
+cursor = "#6aa88d" # --accent-strong
+
+[colors.vi_mode_cursor]
+text = "#17161d"
+cursor = "#9fb0cf" # --link
+
+[colors.search.matches]
+foreground = "#17161d"
+background = "#e0a94c" # --warn
+
+[colors.search.focused_match]
+foreground = "#17161d"
+background = "#6aa88d" # --accent-strong
+
+[colors.footer_bar]
+foreground = "#eef4f0" # --on-accent
+background = "#3d6756" # --accent
+
+[colors.selection]
+text = "#e9eaf1" # --text
+background = "#272633" # --surface-2
+
+[colors.hints.start]
+foreground = "#17161d"
+background = "#e0a94c" # --warn
+
+[colors.hints.end]
+foreground = "#17161d"
+background = "#5fa887" # --success
+
+[colors.normal]
+black = "#272633" # --surface-2
+red = "#e0705a" # --danger
+green = "#5fa887" # --success
+yellow = "#e0a94c" # --warn
+blue = "#9fb0cf" # --link
+magenta = "#b39dcc" # derived plum; no magenta in tokens.css
+cyan = "#7facab" # derived teal (link + success midpoint)
+white = "#acafc4" # neck lavender seed
+
+[colors.bright]
+black = "#80849a" # --nav-muted
+red = "#e4a79e" # danger mixed 45% toward --text
+green = "#9dc6b7" # success mixed 45% toward --text
+yellow = "#e4c696" # warn mixed 45% toward --text
+blue = "#c0cade" # link mixed 45% toward --text
+magenta = "#cbc0dd" # magenta mixed 45% toward --text
+cyan = "#afc8ca" # cyan mixed 45% toward --text
+white = "#e9eaf1" # --text
