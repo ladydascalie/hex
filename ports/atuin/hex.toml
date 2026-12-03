@@ -1,0 +1,31 @@
+# hex: Atuin theme.
+#
+# Link this file to ~/.config/atuin/themes/hex.toml, then select it in
+# config.toml with `[theme] name = "hex"`. `atuin default-config` lists the
+# Meanings and the built-in themes.
+#
+# Meanings map the hex dark tokens in tokens.css. Unset meanings inherit the
+# parent "default" theme. Base stays unset on purpose: Atuin keeps the terminal
+# foreground, which the Alacritty hex theme already sets to --text.
+
+[theme]
+name = "hex"
+parent = "default"
+
+[colors]
+AlertInfo = "#5fa887"       # --success
+AlertWarn = "#e0a94c"       # --warn
+AlertError = "#e0705a"      # --danger
+Guidance = "#9fb0cf"        # --link
+Annotation = "#80849a"      # --nav-muted
+Muted = "#9a9db2"           # --muted
+Important = "#6aa88d"       # --accent-strong
+Title = "#6aa88d"           # --accent-strong
+
+# Syntax roles: the hex table, the same one the other ports carry.
+SyntaxCommand = "#6aa88d"   # keyword
+SyntaxFlag = "#7facab"      # derived teal; tokens.css has no flag role
+SyntaxString = "#5fa887"    # string
+SyntaxVariable = "#e9eaf1"  # variable
+SyntaxOperator = "#acafc4"  # operator
+SyntaxComment = "#80849a"   # comment
