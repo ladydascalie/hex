@@ -1,0 +1,33 @@
+# hex: herdr theme tables.
+#
+# Only the theme part of herdr's config. Merge these two tables into
+# ~/.config/herdr/config.toml; every other setting there is yours. The palette
+# is hand-derived from tokens.css, the same numbers the other ports carry.
+
+[theme]
+name = "hex"
+auto_switch = false
+
+# hex dark palette overlay. Every token is set explicitly so no base-theme
+# colour leaks through. Six roles come from tokens.css; mauve, teal and peach
+# are muted derivations (tokens.css publishes no magenta/cyan/orange).
+[theme.custom]
+panel_bg = "#17161d"      # --bg
+sidebar_bg = "#121118"    # --nav-bg
+active_row_bg = "#2e2c3b" # --surface-2, lifted for row separation
+selection_bg = "#303c42"  # --accent 22% over --surface, raised for visibility
+surface0 = "#232230"      # --surface, split from sidebar_bg
+surface1 = "#272633"      # --surface-2
+surface_dim = "#1c1b23"   # between --bg and --surface
+overlay0 = "#8b8fa6"      # --nav-muted, raised for legibility
+overlay1 = "#9a9db2"      # --muted
+text = "#e9eaf1"          # --text
+subtext0 = "#d7d9e3"      # --nav-text
+accent = "#6aa88d"        # --accent-strong
+green = "#5fa887"         # --success
+yellow = "#e0a94c"        # --warn
+red = "#e0705a"           # --danger
+blue = "#9fb0cf"          # --link
+mauve = "#b39dcc"         # derived plum
+teal = "#7facab"          # derived teal
+peach = "#e08d53"         # derived orange

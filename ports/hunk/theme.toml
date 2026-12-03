@@ -1,0 +1,88 @@
+# hex: Hunk theme.
+#
+# Only the theme part of Hunk's config. Hunk reads custom themes from the root
+# of its one config file, so merge this table into ~/.config/hunk/config.toml
+# and set `theme = "hex"` there. Preferences and keybinds are yours, not here.
+#
+# Palette: the hex dark tokens in tokens.css. Six roles come from the tokens
+# (bg, surface, text, accent-strong, warn, danger); plum, teal and the diff
+# tints are muted derivations.
+
+[themes.hex]
+base = "github-dark-default"
+label = "hex"
+
+background = "#17161d"     # --bg
+panel = "#121118"          # --nav-bg
+panelAlt = "#201f29"       # --surface
+border = "#2c2b34"
+accent = "#6aa88d"         # --accent-strong
+accentMuted = "#3d6756"    # --accent
+text = "#e9eaf1"           # --text
+muted = "#9a9db2"          # --muted
+
+addedBg = "#293236"        # success tint
+removedBg = "#3b2a30"      # danger tint
+movedAddedBg = "#2a3540"   # added tint shifted toward --link
+movedRemovedBg = "#3a2c34" # removed tint shifted toward the plum
+contextBg = "#1c1b23"      # between --bg and --surface
+addedContentBg = "#2e3d38"   # addedBg, one step stronger
+removedContentBg = "#402e34" # removedBg, one step stronger
+contextContentBg = "#1c1b23"
+
+addedSignColor = "#5fa887"   # --success
+removedSignColor = "#e0705a" # --danger
+lineNumberBg = "#121118"     # --nav-bg
+lineNumberFg = "#80849a"     # --nav-muted
+selectedHunk = "#3d6756"     # --accent
+
+badgeAdded = "#5fa887"     # --success
+badgeRemoved = "#e0705a"   # --danger
+badgeNeutral = "#9a9db2"   # --muted
+
+fileNew = "#5fa887"        # --success
+fileDeleted = "#e0705a"    # --danger
+fileRenamed = "#9fb0cf"    # --link
+fileModified = "#e0a94c"   # --warn
+fileUntracked = "#7facab"  # derived teal
+
+noteBorder = "#b39dcc"          # derived plum
+noteBackground = "#201f29"      # --surface
+noteTitleBackground = "#272633" # --surface-2
+noteTitleText = "#cbc0dd"       # plum, one step lighter
+
+# Shiki/TextMate scopes, keyed to the hex syntax roles:
+# comment #80849a, keyword #6aa88d, string #5fa887, number #e0a94c,
+# function #9fb0cf, type #b5c0d7, operator #acafc4, variable #e9eaf1.
+[themes.hex.syntax_scopes]
+"comment" = "#80849a"
+"punctuation.definition.comment" = "#80849a"
+"keyword" = "#6aa88d"
+"keyword.control" = "#6aa88d"
+"keyword.operator" = "#acafc4"
+"storage.type" = "#6aa88d"
+"storage.modifier" = "#6aa88d"
+"entity.name.function" = "#9fb0cf"
+"support.function" = "#9fb0cf"
+"meta.function-call" = "#9fb0cf"
+"variable.function" = "#9fb0cf"
+"string" = "#5fa887"
+"string.quoted" = "#5fa887"
+"constant.other.symbol" = "#5fa887"
+"constant.numeric" = "#e0a94c"
+"constant.language" = "#e0a94c"
+"support.constant" = "#e0a94c"
+"entity.name.type" = "#b5c0d7"
+"entity.name.class" = "#b5c0d7"
+"support.type" = "#b5c0d7"
+"support.class" = "#b5c0d7"
+"entity.name.tag" = "#b5c0d7"
+"variable" = "#e9eaf1"
+"variable.other" = "#e9eaf1"
+"variable.parameter" = "#e9eaf1"
+"punctuation" = "#80849a"
+"markup.heading" = "#6aa88d"
+"markup.link" = "#9fb0cf"
+"markup.inserted" = "#5fa887"
+"markup.deleted" = "#e0705a"
+"invalid" = "#e0705a"
