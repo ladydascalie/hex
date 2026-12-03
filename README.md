@@ -17,6 +17,7 @@ Read the primer live: https://darkmage.dev/hex/primer.html
 | `fonts/` | the self-hosted variable fonts, latin, each beside its licence |
 | `DESIGN.md` | the contract: what each token means, and what a host may not do |
 | `primer.html` | a one-page primer: the palette, six code samples, and the design system around them, rendered from `tokens.css` |
+| `ports/` | the palette encoded per app, one directory each, with its own README |
 | `LICENSE` | FSL-1.1-MIT, for `tokens.css` and `fonts.css` |
 
 ## Consuming it
@@ -27,6 +28,7 @@ Fetch the tag you pinned from the releases:
 https://github.com/ladydascalie/hex/releases/download/vX.Y.Z/tokens.css
 https://github.com/ladydascalie/hex/releases/download/vX.Y.Z/fonts.css
 https://github.com/ladydascalie/hex/releases/download/vX.Y.Z/fonts.tar.gz
+https://github.com/ladydascalie/hex/releases/download/vX.Y.Z/ports.tar.gz
 https://github.com/ladydascalie/hex/releases/download/vX.Y.Z/LICENSE
 ```
 
@@ -43,6 +45,31 @@ The dark tier is `:root`, so it needs no attribute. Set `data-theme="light"` on
 
 A host can vendor the files instead of fetching at build time, as long as it
 records the tag it took and rebuilds when it moves.
+
+## Ports
+
+The ports are the palette encoded for the apps that want it: terminals, the
+desktop, editors, a shell prompt, a browser extension. Each file is written in
+the shape its app reads, and each was hand-derived from `tokens.css`, so a port
+works without the design system. One directory per app carries the file beside
+its own README. See [`ports/README.md`](ports/README.md) for the full table, the
+naming rule, and the apps that need more than a copy.
+
+The ports ship as `ports.tar.gz`, which unpacks to `ports/`.
+
+A terminal, Alacritty:
+
+```sh
+ln -s "$PWD/ports/alacritty/hex.toml" ~/.config/alacritty/themes/hex.toml
+```
+
+Then import that file in `alacritty.toml`. An editor, Zed:
+
+```sh
+ln -s "$PWD/ports/zed/hex.json" ~/.config/zed/themes/hex.json
+```
+
+Then pick Hex in the theme selector.
 
 ## Changing it
 
