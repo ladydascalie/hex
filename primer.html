@@ -98,6 +98,12 @@
     color:var(--code-text); font:var(--text-xs)/1.6 var(--font-mono);
     font-weight:var(--mono-weight); overflow:auto;
   }
+  pre.code .k{color:var(--code-keyword)}
+  pre.code .s{color:var(--code-string)}
+  pre.code .n{color:var(--code-number)}
+  pre.code .f{color:var(--code-function)}
+  pre.code .t{color:var(--code-type)}
+  pre.code .c{color:var(--code-comment)}
 
   /* spacing */
   .spacing{display:grid; grid-template-columns:92px 1fr 56px; gap:var(--space-1) var(--space-2); align-items:center; font:var(--text-2xs)/1 var(--font-mono); color:var(--muted)}
@@ -204,9 +210,36 @@
     <div class="sw" data-token="--code-text"><div class="chip" style="--t:var(--code-text)"></div><div class="meta"><span class="name">--code-text</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-var-filled"><div class="chip" style="--t:var(--code-var-filled)"></div><div class="meta"><span class="name">--code-var-filled</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-var-secret"><div class="chip" style="--t:var(--code-var-secret)"></div><div class="meta"><span class="name">--code-var-secret</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-keyword"><div class="chip" style="--t:var(--code-keyword)"></div><div class="meta"><span class="name">--code-keyword</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-string"><div class="chip" style="--t:var(--code-string)"></div><div class="meta"><span class="name">--code-string</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-number"><div class="chip" style="--t:var(--code-number)"></div><div class="meta"><span class="name">--code-number</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-function"><div class="chip" style="--t:var(--code-function)"></div><div class="meta"><span class="name">--code-function</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-type"><div class="chip" style="--t:var(--code-type)"></div><div class="meta"><span class="name">--code-type</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-comment"><div class="chip" style="--t:var(--code-comment)"></div><div class="meta"><span class="name">--code-comment</span><span class="hex"></span></div></div>
   </div>
   <p class="note">The code constants keep their value in both tiers. A command reads the same on a
-  night shift and on a printed page. A theme role inside a code block would render dark on dark.</p>
+  night shift and on a printed page. A theme role inside a code block would render dark on dark.
+  The syntax hues below are constants for the same reason.</p>
+</section>
+
+<section>
+  <h2>Code</h2>
+  <p>A code block is a surface of its own: dark in both tiers, with a small syntax mapping kept as
+  constants. It is the one place the page does not follow the tier, because a command must read the
+  same on a bright screen and on a printed page.</p>
+  <pre class="code"><span class="c">// pin the tag, not the branch</span>
+<span class="k">import</span> tokens <span class="k">from</span> <span class="s">"./hex/tokens.css"</span>;
+
+<span class="k">type</span> <span class="t">Tier</span> = <span class="s">"dark"</span> | <span class="s">"light"</span>;
+
+<span class="k">const</span> RELEASE = <span class="n">2</span>;
+
+<span class="k">export</span> <span class="k">function</span> <span class="f">scheme</span>(tier: <span class="t">Tier</span>): <span class="t">string</span> {
+  <span class="k">return</span> tier === <span class="s">"dark"</span> ? tokens.dark : tokens.light;
+}</pre>
+  <p class="note">Keyword plum, string green, number amber, function periwinkle, type teal, comment
+  grey. Every hue is a <code>--code-*</code> constant, so switch the tier above and the block holds.
+  A host's highlighter may map them differently.</p>
 </section>
 
 <section>
@@ -263,6 +296,7 @@
   <p class="measure">This paragraph is capped at <code>var(--measure)</code>. A reference page stays
   readable at ultrawide widths, and the eye keeps a fixed line to return to.</p>
 </section>
+
 
 <section>
   <h2>Shape, spacing and density</h2>
@@ -341,8 +375,9 @@
 }</pre>
   <p class="note">The code surface is a constant: <code>--code-bg</code>,
   <code>--code-border</code> and <code>--code-text</code> keep their value in both tiers, so a
-  command reads the same in either. hex ships no syntax palette; a host's highlighter colours tokens,
-  and marks a variable with <code>--code-var-filled</code> or <code>--code-var-secret</code>.</p>
+  command reads the same in either. The syntax hues and the two variable states,
+  <code>--code-var-filled</code> and <code>--code-var-secret</code>, are constants for the same
+  reason.</p>
   <table>
     <thead><tr><th>Asset</th><th>What it is</th><th>Caveat</th></tr></thead>
     <tbody>

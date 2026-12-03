@@ -47,6 +47,15 @@
 	--code-text: #e5e5e5;
 	--code-var-filled: #6aa88d;
 	--code-var-secret: #888;
+	/* Syntax hues for a highlighter on that surface. They are constants too, so
+	   a snippet reads the same in both tiers. The plum and the teal are the
+	   terminal derivations the palette already carries. */
+	--code-keyword: #b39dcc;
+	--code-string: #6aa88d;
+	--code-number: #e0a94c;
+	--code-function: #9fb0cf;
+	--code-type: #7facab;
+	--code-comment: #7f7f7f;
 
 	--radius: 6px;
 	--shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
