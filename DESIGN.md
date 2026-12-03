@@ -28,9 +28,11 @@ Rules:
 
 ## Typography
 
-- UI text is **Atkinson Hyperlegible Next** (`--font-sans`). Commands and code
-  are **Atkinson Hyperlegible Mono** (`--font-mono`). Both are variable, latin
-  and SIL OFL.
+- The suggested pairing is **Atkinson Hyperlegible Next** (`--font-sans`) for UI
+  and prose, and **Atkinson Hyperlegible Mono** (`--font-mono`) for commands and
+  code. Both are variable, latin and SIL OFL. The pairing is a suggestion: the
+  tokens fix the roles, so a host may substitute families and leave the rest of
+  the layer alone.
 - `--font-shade` is **Shade Mono**, a small subset of Noto Sans Mono covering
   box drawing and shade blocks (`░▒▓`). Atkinson does not hold those glyphs, and
   the subset keeps a rail, a terminal grid or a shade mark identical instead of

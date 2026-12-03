@@ -91,6 +91,14 @@
     padding-right:var(--space-2); font-size:var(--text-xs); color:var(--muted);
   }
 
+  /* code */
+  pre.code{
+    margin:var(--space-2) 0; padding:var(--space-3);
+    background:var(--code-bg); border:1px solid var(--code-border); border-radius:var(--radius-md);
+    color:var(--code-text); font:var(--text-xs)/1.6 var(--font-mono);
+    font-weight:var(--mono-weight); overflow:auto;
+  }
+
   /* spacing */
   .spacing{display:grid; grid-template-columns:92px 1fr 56px; gap:var(--space-1) var(--space-2); align-items:center; font:var(--text-2xs)/1 var(--font-mono); color:var(--muted)}
   .spacing .bar{height:12px; background:var(--accent-lt); border:1px solid var(--accent); border-radius:2px}
@@ -114,7 +122,7 @@
     @page{size:A4; margin:10mm}
     body{padding:0; font-size:9pt}
     main{max-width:none}
-    .sw .chip,.dot,.spacing .bar,.ctl{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .sw .chip,.dot,.spacing .bar,.ctl,pre.code{-webkit-print-color-adjust:exact; print-color-adjust:exact}
     h1{font-size:20pt} h2{font-size:8pt} table{font-size:7.5pt}
     td.file,td.cav{font-size:7pt}
     button{display:none}
@@ -220,9 +228,10 @@
 
 <section>
   <h2>Typography</h2>
-  <p>One sans for UI and prose, one mono for commands and identifiers, both self-hosted, variable and
-  from the same family: <b>Atkinson Hyperlegible Next</b> and <b>Atkinson Hyperlegible Mono</b>, SIL
-  OFL. The same design doctrine, so the two agree instead of merely coexisting.</p>
+  <p><b>Suggested pairing:</b> one sans for UI and prose, one mono for commands and identifiers, both
+  self-hosted, variable and from the same family: <b>Atkinson Hyperlegible Next</b> and
+  <b>Atkinson Hyperlegible Mono</b>, SIL OFL. The same design doctrine, so the two agree instead of
+  merely coexisting.</p>
   <div class="specimen">
     <span class="label">Atkinson Hyperlegible Next, --font-sans</span>
     <div class="display">Soft on the eyes, legible under load.</div>
@@ -243,6 +252,10 @@
     drawing and shade blocks, which Atkinson lacks. A rail, a terminal grid and a shade mark render
     identically on every machine instead of falling back to the OS.</p>
   </div>
+  <p><b>The pairing is a suggestion.</b> hex ships the fonts so a host need not choose, but only the
+  roles are fixed: <code>--font-sans</code> for UI and prose, <code>--font-mono</code> for commands,
+  <code>--font-shade</code> for box drawing and shade blocks. Swap the families and the rest of the
+  layer is unchanged. A host that ships no fonts falls back to the system stacks.</p>
   <p>The type scale runs from <code>--text-2xs</code> to <code>--text-2xl</code>, and every step is
   multiplied by <code>--text-scale</code>. A reading-size preference moves that one number, so
   spacing and structural sizes stay put. Prose caps at <code>--measure</code>; tables and code keep
@@ -316,13 +329,20 @@
   <h2>Consuming it</h2>
   <p>Fetch the pinned tag from the releases, then link the fonts stylesheet first. Both files sit
   beside a <code>fonts/</code> directory, which <code>fonts.tar.gz</code> unpacks to one.</p>
-  <div class="specimen">
-    <span class="label">HTML</span>
-    <div class="mono" style="font-size:var(--text-2xs); line-height:1.6">
-      &lt;link rel="stylesheet" href="hex/fonts.css"&gt;<br>
-      &lt;link rel="stylesheet" href="hex/tokens.css"&gt;
-    </div>
-  </div>
+  <pre class="code">&lt;link rel="stylesheet" href="hex/fonts.css"&gt;
+&lt;link rel="stylesheet" href="hex/tokens.css"&gt;</pre>
+  <p>Style a surface from the roles. No literal colour goes in a host stylesheet.</p>
+  <pre class="code">.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font: var(--text-sm)/var(--leading-normal) var(--font-sans);
+}</pre>
+  <p class="note">The code surface is a constant: <code>--code-bg</code>,
+  <code>--code-border</code> and <code>--code-text</code> keep their value in both tiers, so a
+  command reads the same in either. hex ships no syntax palette; a host's highlighter colours tokens,
+  and marks a variable with <code>--code-var-filled</code> or <code>--code-var-secret</code>.</p>
   <table>
     <thead><tr><th>Asset</th><th>What it is</th><th>Caveat</th></tr></thead>
     <tbody>
