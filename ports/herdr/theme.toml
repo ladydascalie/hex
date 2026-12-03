@@ -5,7 +5,9 @@
 # is hand-derived from tokens.css, the same numbers the other ports carry.
 
 [theme]
-name = "hex"
+# The base must be a theme herdr ships. catppuccin-latte is that base; the hex
+# overlay below sets every token it uses, so the base is only the fallback.
+name = "catppuccin-latte"
 auto_switch = false
 
 # hex dark palette overlay. Every token is set explicitly so no base-theme
