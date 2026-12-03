@@ -1,0 +1,157 @@
+/* hex, Enhancer for YouTube custom CSS.
+ * Paste into Enhancer for YouTube > Custom CSS.
+ * Dark theme only: YouTube's own dark mode must be on.
+ * Palette is the dark tier of tokens.css in this repository. */
+
+html[dark],
+html[dark] body {
+	/* hex palette, the dark tier of tokens.css */
+	--rb-bg: #17161d;
+	--rb-bg-dark: #121118;
+	--rb-surface: #201f29;
+	--rb-surface-2: #272633;
+	--rb-border: #2c2b34;
+	--rb-border-2: #3e3e48;
+	--rb-text: #e9eaf1;
+	--rb-muted: #9a9db2;
+	--rb-dim: #80849a;
+	--rb-accent: #6aa88d;
+	--rb-link: #9fb0cf;
+	--rb-warn: #e0a94c;
+	--rb-danger: #e0705a;
+	--rb-selected: #262f33;
+
+	/* Remap YouTube's design tokens onto the palette. */
+	--yt-spec-base-background: var(--rb-bg);
+	--yt-spec-raised-background: var(--rb-surface);
+	--yt-spec-menu-background: var(--rb-surface);
+	--yt-spec-general-background-a: var(--rb-bg);
+	--yt-spec-general-background-b: #1c1b23;
+	--yt-spec-general-background-c: var(--rb-bg-dark);
+	--yt-spec-brand-background-solid: var(--rb-bg);
+	--yt-spec-brand-background-primary: var(--rb-surface);
+	--yt-spec-brand-background-secondary: var(--rb-surface);
+	--yt-spec-text-primary: var(--rb-text);
+	--yt-spec-text-secondary: var(--rb-muted);
+	--yt-spec-text-disabled: var(--rb-dim);
+	--yt-spec-icon-inactive: var(--rb-muted);
+	--yt-spec-icon-active-other: var(--rb-text);
+	--yt-spec-call-to-action: var(--rb-accent);
+	--yt-spec-suggested-action: var(--rb-selected);
+	--yt-spec-badge-chip-background: var(--rb-surface-2);
+	--yt-spec-brand-button-background: var(--rb-accent);
+	--yt-spec-static-brand-red: var(--rb-accent);
+	--yt-spec-10-percent-layer: rgba(172, 175, 196, 0.1);
+	--yt-spec-20-percent-layer: rgba(172, 175, 196, 0.2);
+	--yt-spec-touch-response: rgba(172, 175, 196, 0.08);
+}
+
+/* YouTube derives its selection highlight from a token this theme overrides,
+ * which lands on dark-green text over dark-green background. Pin it to the
+ * selection pair in ports/plasma/Hex.colors: accent background, page
+ * background as text. */
+/* Keep this a ::selection-only rule. Chromium treats ::-moz-selection as an
+ * invalid selector, and one invalid selector voids the whole comma list. */
+html[dark] ::selection {
+	background: var(--rb-accent) !important;
+	color: var(--rb-bg-dark) !important;
+	text-shadow: none !important;
+}
+
+/* Surfaces YouTube paints outside the token system. */
+ytd-app,
+ytd-masthead,
+#background,
+#columns,
+#primary,
+#secondary,
+ytd-watch-flexy[flexy] #columns {
+	background-color: var(--rb-bg) !important;
+}
+
+ytd-guide-renderer #guide-content,
+ytd-mini-guide-renderer,
+iron-dropdown,
+ytd-popup-container,
+tp-yt-paper-dialog,
+ytd-multi-page-menu-renderer {
+	background-color: var(--rb-surface) !important;
+	border-color: var(--rb-border) !important;
+}
+
+ytd-comments-header-renderer,
+ytd-comment-thread-renderer,
+ytd-watch-metadata,
+#meta-contents,
+#below {
+	border-color: var(--rb-border) !important;
+}
+
+/* Cards and chips. */
+ytd-rich-grid-media,
+ytd-video-renderer,
+ytd-compact-video-renderer,
+ytd-playlist-video-renderer,
+yt-chip-cloud-chip-renderer {
+	border-radius: 8px;
+}
+
+yt-chip-cloud-chip-renderer[selected],
+yt-chip-cloud-chip-renderer[aria-selected="true"],
+#chips yt-chip-cloud-chip-renderer.iron-selected {
+	background-color: var(--rb-selected) !important;
+	color: var(--rb-text) !important;
+}
+
+/* Accent: progress, sliders, active tab, buttons. */
+.ytp-play-progress,
+.ytp-scrubber-button,
+.ytp-volume-slider-handle,
+yt-progress-bar .ytProgressBarLineProgressBarPlayed,
+.ytp-swatch-background-color {
+	background: var(--rb-accent) !important;
+}
+
+.ytp-load-progress {
+	background: rgba(172, 175, 196, 0.25) !important;
+}
+
+yt-tab-shape[selected] .yt-tab-shape-wiz__tab,
+#tabsContent tp-yt-paper-tab.iron-selected {
+	color: var(--rb-accent) !important;
+	border-bottom-color: var(--rb-accent) !important;
+}
+
+/* Links and metadata. */
+a:visited,
+.yt-simple-endpoint:visited {
+	color: var(--rb-link);
+}
+
+a:hover,
+.yt-simple-endpoint:hover {
+	color: var(--rb-accent);
+}
+
+/* Scrollbars. */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--rb-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--rb-border-2);
+	border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--rb-dim);
+}
+
+#scrollbar.ytp-scrollbar {
+	background: var(--rb-border-2) !important;
+}

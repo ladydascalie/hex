@@ -1,0 +1,134 @@
+# hex prompt for oh-my-posh. Same three lines as the starship theme it
+# replaces, plus a transient prompt: once a command is submitted, the prompt
+# collapses to its last line so the scrollback stays short.
+#
+# Pass this file to `oh-my-posh init zsh --config`; POSH_THEME alone does not
+# select a theme. Colours are the dark tier of tokens.css in this repository;
+# the glyphs are text-presentation Unicode, so the prompt stays monochrome like
+# the brand's box-drawing chrome.
+
+version = 3
+final_space = true
+
+# Line 1: the box lid, the branch, then mise health at the right edge.
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+
+  [[blocks.segments]]
+  type = 'text'
+  style = 'plain'
+  template = '<b><#6aa88d>╭─────</></b>'
+
+  # Branch, then local changes, then an in-progress git operation. Colours sit
+  # in the template because one segment draws all three, as starship's
+  # $git_branch$git_status$git_state did. The space before the change block and
+  # the one after it are starship's format padding.
+  #
+  # The change glyphs are starship's: conflicted, stashed, deleted, modified,
+  # staged, untracked, then ahead/behind. Deleted counts worktree and index
+  # deletions, as starship did; modified counts worktree changes only. A staged
+  # rename has no glyph of its own and shows as staged.
+  #
+  # branch_icon is cleared so .Ref stays bare; the branch glyph is drawn here,
+  # once.
+  [[blocks.segments]]
+  type = 'git'
+  style = 'plain'
+  template = "<b><#9fb0cf>\uE0A0{{ if .Detached }}HEAD{{ else }}{{ .Ref }}{{ end }}</></b>{{ if or .Working.Changed .Staging.Changed (or (gt .Ahead 0) (gt .Behind 0)) }}<b><#e0a94c> {{ if or .Working.Unmerged .Staging.Unmerged }}\uF05E{{ end }}{{ if gt .StashCount 0 }}${{ end }}{{ if or .Working.Deleted .Staging.Deleted }}\uF1F8{{ end }}{{ if .Working.Modified }}!{{ end }}{{ if .Staging.Changed }}+{{ end }}{{ if .Working.Untracked }}?{{ end }}{{ if gt .Ahead 0 }}{{ if gt .Behind 0 }}\uF0AA\uF03F{{ else }}\uF0AA{{ end }}{{ else if gt .Behind 0 }}\uF03F{{ end }}</></b> {{ end }}{{ if .Rebase }}<b><#b39dcc>(REBASING{{ if .Rebase.Total }} {{ .Rebase.Current }}/{{ .Rebase.Total }}{{ end }})</></b>{{ else if .Merge }}<b><#b39dcc>(MERGING)</></b>{{ else if .CherryPick }}<b><#b39dcc>(CHERRY-PICKING)</></b>{{ else if .Revert }}<b><#b39dcc>(REVERTING)</></b>{{ end }}"
+  [blocks.segments.options]
+  branch_icon = ''
+
+# OMP_MISE is set by the host's precmd hook and is empty outside a directory
+# mise owns. See the README beside this file.
+[[blocks]]
+type = 'prompt'
+alignment = 'right'
+filler = ' '
+
+  [[blocks.segments]]
+  type = 'text'
+  style = 'plain'
+  template = '{{ if .Env.OMP_MISE }}<b><#80849a>mise {{ .Env.OMP_MISE }}</></b>{{ end }}'
+
+# Line 2: the box side, the last exit code, the directory, the Go version, and
+# the Kubernetes context at the right edge.
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+  [[blocks.segments]]
+  type = 'text'
+  style = 'plain'
+  template = '<b><#6aa88d>│</></b>'
+
+  # OMP_SUDO is set by the same precmd hook while sudo holds cached
+  # credentials.
+  [[blocks.segments]]
+  type = 'text'
+  style = 'plain'
+  template = "{{ if .Env.OMP_SUDO }}<b><#e0705a>\uF132 </></b>{{ end }}"
+
+  # Only a failed command shows. The glyph per exit code is starship's
+  # map_symbol: not executable, not found, SIGINT, any other signal, else the
+  # default cross.
+  [[blocks.segments]]
+  type = 'status'
+  style = 'plain'
+  template = '{{ if gt .Code 0 }}<b><#e0705a>{{ if eq .Code 126 }}🚫{{ else if eq .Code 127 }}🔍{{ else if eq .Code 130 }}🧱{{ else if and (ge .Code 129) (lt .Code 256) }}⚡{{ else }}❌{{ end }} {{ .Code }}</></b> {{ end }}'
+
+  # Two components of the path, as starship's truncation_length = 2 did. Three
+  # cases: inside a git repo the path starts at the repo folder; inside home it
+  # starts at ~; otherwise at /. A path with two components or fewer is shown
+  # whole. The lock marks a directory this user cannot write; it sits outside
+  # the bold span and takes the terminal's red, as starship's read_only did.
+  [[blocks.segments]]
+  type = 'path'
+  style = 'plain'
+  template = '<b><#e9eaf1>{{ $loc := .Location }}{{ $home := .Env.HOME }}{{ $abs := true }}{{ $rel := trimPrefix "/" $loc }}{{ if .Segments.Git.RepoName }}{{ $abs = false }}{{ $rel = .Segments.Git.RepoName }}{{ if .Segments.Git.RelativeDir }}{{ $rel = print $rel "/" .Segments.Git.RelativeDir }}{{ end }}{{ else if eq $loc $home }}{{ $abs = false }}{{ $rel = "~" }}{{ else if hasPrefix (print $home "/") $loc }}{{ $abs = false }}{{ $rel = print "~/" (trimPrefix (print $home "/") $loc) }}{{ end }}{{ $p := splitList "/" $rel }}{{ $n := len $p }}{{ if le $n 2 }}{{ if $abs }}/{{ end }}{{ $rel }}{{ else }}{{ index $p (sub $n 2) }}/{{ index $p (sub $n 1) }}{{ end }}</></b>{{ if not .Writable }}<#e0705a>🔒</>{{ end }}'
+
+  [[blocks.segments]]
+  type = 'go'
+  style = 'plain'
+  template = "<b><#7facab> \uE627 v{{ .Full }}</></b>"
+
+[[blocks]]
+type = 'prompt'
+alignment = 'right'
+filler = ' '
+
+  # parse_kubeconfig reads the file instead of shelling out to kubectl, so the
+  # segment costs no process per prompt.
+  [[blocks.segments]]
+  type = 'kubectl'
+  style = 'plain'
+  template = "<b><#b39dcc> \U000F10FE {{ .Context }}@{{ if .Namespace }}{{ .Namespace }}{{ else }}default{{ end }}</></b>"
+  [blocks.segments.options]
+  parse_kubeconfig = true
+
+# Line 3: the box floor and the mode glyph. I is insert, V is any other Vi
+# mode; the background turns red when the last command failed.
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+  [[blocks.segments]]
+  type = 'text'
+  style = 'plain'
+  template = '<b><#6aa88d>╰</></b>'
+
+  [[blocks.segments]]
+  type = 'vimode'
+  style = 'plain'
+  template = '{{ if eq .Mode "insert" }}{{ if gt .Code 0 }}<b><#17161d,#e0705a>I</></b>{{ else }}<b><#eef4f0,#3d6756>I</></b>{{ end }}{{ else }}<b><#17161d,#9fb0cf>V</></b>{{ end }}'
+
+# Once a command is submitted, the three lines collapse to the floor and its
+# glyph. The mode comes from the keymap, which the primary prompt's vimode
+# segment normalises but a template does not. The trailing space stands in for
+# final_space, which the transient prompt does not get; without it the typed
+# command touches the glyph.
+[transient_prompt]
+template = '<b><#6aa88d>╰</></b>{{ if has .Env.POSH_VI_MODE (list "vicmd" "visual" "viopp") }}<b><#17161d,#9fb0cf>V</></b>{{ else if gt .Code 0 }}<b><#17161d,#e0705a>I</></b>{{ else }}<b><#eef4f0,#3d6756>I</></b>{{ end }} '
+right_template = ''
