@@ -29,7 +29,7 @@ The file name and the scheme id are both `hex`, lowercase: `hex.toml`,
 `hex.json`, `hex.theme`, `hex.lua`, `hex.css`. Two exceptions use `Hex.*`,
 because KDE and JetBrains name a scheme after its file and show that name in the
 picker: `konsole/Hex.colorscheme`, `plasma/Hex.colors` and
-`datagrid/Hex.icls`.
+`datagrip/Hex.icls`.
 
 ## Install
 
@@ -38,7 +38,7 @@ picker: `konsole/Hex.colorscheme`, `plasma/Hex.colors` and
 | Alacritty | `ports/alacritty/hex.toml` | `ln -s "$PWD/ports/alacritty/hex.toml" ~/.config/alacritty/themes/hex.toml`, then import it in `alacritty.toml` |
 | Atuin | `ports/atuin/hex.toml` | `ln -s "$PWD/ports/atuin/hex.toml" ~/.config/atuin/themes/hex.toml`, then `[theme] name = "hex"` in `config.toml` |
 | btop | `ports/btop/hex.theme` | `ln -s "$PWD/ports/btop/hex.theme" ~/.config/btop/themes/hex.theme`, then `color_theme = "hex"` in `btop.conf` |
-| DataGrip | `ports/datagrid/Hex.icls` | `cp ports/datagrid/Hex.icls ~/.config/JetBrains/DataGrip*/colors/Hex.icls`, then pick it under Settings, Editor, Color Scheme |
+| DataGrip | `ports/datagrip/Hex.icls` | `cp ports/datagrip/Hex.icls ~/.config/JetBrains/DataGrip*/colors/Hex.icls`, then pick it under Settings, Editor, Color Scheme |
 | foot | `ports/foot/foot-custom.svg`, `ports/foot/foot.desktop` | link the art to `~/.local/share/icons/hicolor/scalable/apps/foot-custom.svg` and to `~/.local/share/icons/breeze-dark/apps/48/foot.svg`, then link the entry to `~/.local/share/applications/foot.desktop` |
 | herdr | `ports/herdr/theme.toml` | merge the `[theme]` and `[theme.custom]` tables into `~/.config/herdr/config.toml` |
 | Hunk | `ports/hunk/theme.toml` | `cat ports/hunk/theme.toml >> ~/.config/hunk/config.toml`, then `theme = "hex"` at the root of that file |

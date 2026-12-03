@@ -9,7 +9,7 @@ carries the release version, so link every numeric one that exists:
 
 ```
 for cfg in ~/.config/JetBrains/DataGrip<->.<->(N/); do
-  ln -sfn "$PWD/ports/datagrid/Hex.icls" "$cfg/colors/Hex.icls"
+  ln -sfn "$PWD/ports/datagrip/Hex.icls" "$cfg/colors/Hex.icls"
 done
 ```
 
