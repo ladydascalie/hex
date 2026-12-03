@@ -69,7 +69,7 @@ Then import that file in `alacritty.toml`. An editor, Zed:
 ln -s "$PWD/ports/zed/hex.json" ~/.config/zed/themes/hex.json
 ```
 
-Then pick Hex in the theme selector.
+Then pick Hex Dark in the theme selector.
 
 ## Changing it
 
