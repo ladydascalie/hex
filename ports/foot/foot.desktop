@@ -1,0 +1,13 @@
+# foot's own entry, kept here only to point Icon at the hex art. Installing this
+# file replaces the packaged entry whole; see ports/foot/README.md.
+[Desktop Entry]
+Type=Application
+Exec=foot
+Icon=foot-custom
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;
+
+Name=Foot
+GenericName=Terminal
+Comment=A wayland native terminal emulator

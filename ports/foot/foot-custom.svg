@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The hex palette. The tile takes the bg token and the chevron the
+       accent-strong token, both straight from tokens.css. The 1px hairline and
+       the cursor bar are muted derivations on that surface, with no token. -->
+  <title>foot terminal</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="#17161d"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="26.5" fill="none" stroke="#2f2e3c" stroke-width="1"/>
+  <path d="M40 46 L60 64 L40 82" fill="none" stroke="#6aa88d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 80 H92" fill="none" stroke="#c0cade" stroke-width="10" stroke-linecap="round"/>
+</svg>

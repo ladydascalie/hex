@@ -118,6 +118,8 @@
   pre.code .n{color:var(--code-number)}
   pre.code .f{color:var(--code-function)}
   pre.code .t{color:var(--code-type)}
+  pre.code .o{color:var(--code-operator)}
+  pre.code .v{color:var(--code-variable)}
   pre.code .c{color:var(--code-comment)}
   .codegrid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2); margin:var(--space-2) 0}
   .codegrid figure{margin:0; display:flex; flex-direction:column}
@@ -165,7 +167,7 @@
     <div class="kicker">hex: theme primer</div>
     <h1>A theme for code, and a design system around it</h1>
     <p class="tag">hex is two things in one repository. The theme is a palette for code: two tiers,
-    a dark code surface and six syntax hues. The design system is the layer around it: spacing, type,
+    a dark code surface and eight syntax hues. The design system is the layer around it: spacing, type,
     shape, motion and the rules that hold them. Take either alone; the palette does not need the
     rest.</p>
   </div>
@@ -176,7 +178,7 @@
   <div class="layer">
     <span class="kicker">The theme</span>
     <p class="lead">A palette for code, in two tiers.</p>
-    <p><code>tokens.css</code> holds surfaces, text, status and six syntax hues on a dark code
+    <p><code>tokens.css</code> holds surfaces, text, status and eight syntax hues on a dark code
     surface. Take those values and nothing else: enough for a highlighter, an editor theme or a
     terminal.</p>
   </div>
@@ -242,60 +244,62 @@ tokens. Open the file from the repository root so <code>tokens.css</code> and
     <div class="sw" data-token="--code-text"><div class="chip" style="--t:var(--code-text)"></div><div class="meta"><span class="name">--code-text</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-var-filled"><div class="chip" style="--t:var(--code-var-filled)"></div><div class="meta"><span class="name">--code-var-filled</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-var-secret"><div class="chip" style="--t:var(--code-var-secret)"></div><div class="meta"><span class="name">--code-var-secret</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-comment"><div class="chip" style="--t:var(--code-comment)"></div><div class="meta"><span class="name">--code-comment</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-keyword"><div class="chip" style="--t:var(--code-keyword)"></div><div class="meta"><span class="name">--code-keyword</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-string"><div class="chip" style="--t:var(--code-string)"></div><div class="meta"><span class="name">--code-string</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-number"><div class="chip" style="--t:var(--code-number)"></div><div class="meta"><span class="name">--code-number</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-function"><div class="chip" style="--t:var(--code-function)"></div><div class="meta"><span class="name">--code-function</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-type"><div class="chip" style="--t:var(--code-type)"></div><div class="meta"><span class="name">--code-type</span><span class="hex"></span></div></div>
-    <div class="sw" data-token="--code-comment"><div class="chip" style="--t:var(--code-comment)"></div><div class="meta"><span class="name">--code-comment</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-operator"><div class="chip" style="--t:var(--code-operator)"></div><div class="meta"><span class="name">--code-operator</span><span class="hex"></span></div></div>
+    <div class="sw" data-token="--code-variable"><div class="chip" style="--t:var(--code-variable)"></div><div class="meta"><span class="name">--code-variable</span><span class="hex"></span></div></div>
   </div>
   <p class="note">The code constants keep their value in both tiers. A command reads the same on a
   night shift and on a printed page. A theme role inside a code block would render dark on dark.
-  The syntax hues below are constants for the same reason.</p>
+  The eight syntax hues below are constants for the same reason.</p>
 </section>
 
 <section>
   <h3>Code</h3>
-  <p>A block is a surface of its own: dark in both tiers, with the six syntax hues kept as constants,
+  <p>A block is a surface of its own: dark in both tiers, with the eight syntax hues kept as constants,
   so a snippet reads the same anywhere. A host's highlighter may map them differently.</p>
   <div class="codegrid">
     <figure>
       <figcaption>TypeScript</figcaption>
       <pre class="code"><span class="c">// pin the tag, not the branch</span>
-<span class="k">import</span> tokens <span class="k">from</span> <span class="s">"./hex"</span>;
+<span class="k">import</span> <span class="v">tokens</span> <span class="k">from</span> <span class="s">"./hex"</span>;
 
-<span class="k">type</span> <span class="t">Tier</span> = <span class="s">"dark"</span> | <span class="s">"light"</span>;
+<span class="k">type</span> <span class="t">Tier</span> <span class="o">=</span> <span class="s">"dark"</span> <span class="o">|</span> <span class="s">"light"</span>;
 
-<span class="k">const</span> RELEASE = <span class="n">2</span>;
+<span class="k">const</span> <span class="v">RELEASE</span> <span class="o">=</span> <span class="n">2</span>;
 
-<span class="k">export</span> <span class="k">function</span> <span class="f">scheme</span>(tier: <span class="t">Tier</span>) {
-  <span class="k">const</span> dark = tier === <span class="s">"dark"</span>;
-  <span class="k">return</span> dark ? tokens.dark : tokens.light;
+<span class="k">export</span> <span class="k">function</span> <span class="f">scheme</span>(<span class="v">tier</span>: <span class="t">Tier</span>) {
+  <span class="k">const</span> <span class="v">dark</span> <span class="o">=</span> <span class="v">tier</span> <span class="o">===</span> <span class="s">"dark"</span>;
+  <span class="k">return</span> <span class="v">dark</span> <span class="o">?</span> <span class="v">tokens</span>.dark <span class="o">:</span> <span class="v">tokens</span>.light;
 }</pre>
     </figure>
     <figure>
       <figcaption>Python</figcaption>
       <pre class="code"><span class="c"># pin the tag, not the branch</span>
-<span class="k">from</span> hex <span class="k">import</span> tokens
+<span class="k">from</span> hex <span class="k">import</span> <span class="v">tokens</span>
 
-RELEASE = <span class="n">2</span>
+<span class="v">RELEASE</span> <span class="o">=</span> <span class="n">2</span>
 
-<span class="k">def</span> <span class="f">scheme</span>(tier: <span class="t">str</span>) -&gt; <span class="t">dict</span>[<span class="t">str</span>, <span class="t">str</span>]:
-    <span class="k">if</span> tier == <span class="s">"dark"</span>:
-        <span class="k">return</span> tokens.dark
-    <span class="k">return</span> tokens.light</pre>
+<span class="k">def</span> <span class="f">scheme</span>(<span class="v">tier</span>: <span class="t">str</span>) <span class="o">-&gt;</span> <span class="t">dict</span>[<span class="t">str</span>, <span class="t">str</span>]:
+    <span class="k">if</span> <span class="v">tier</span> <span class="o">==</span> <span class="s">"dark"</span>:
+        <span class="k">return</span> <span class="v">tokens</span>.dark
+    <span class="k">return</span> <span class="v">tokens</span>.light</pre>
     </figure>
     <figure>
       <figcaption>Rust</figcaption>
       <pre class="code"><span class="c">// pin the tag, not the branch</span>
 <span class="k">use</span> hex::tokens;
 
-<span class="k">const</span> RELEASE: <span class="t">u8</span> = <span class="n">2</span>;
+<span class="k">const</span> <span class="v">RELEASE</span>: <span class="t">u8</span> <span class="o">=</span> <span class="n">2</span>;
 
-<span class="k">fn</span> <span class="f">scheme</span>(tier: &amp;<span class="t">str</span>) -&gt; &amp;<span class="t">Palette</span> {
-    <span class="k">match</span> tier {
-        <span class="s">"dark"</span> =&gt; tokens::DARK,
-        _ =&gt; tokens::LIGHT,
+<span class="k">fn</span> <span class="f">scheme</span>(<span class="v">tier</span>: &amp;<span class="t">str</span>) <span class="o">-&gt;</span> &amp;<span class="t">Palette</span> {
+    <span class="k">match</span> <span class="v">tier</span> {
+        <span class="s">"dark"</span> <span class="o">=&gt;</span> tokens::DARK,
+        _ <span class="o">=&gt;</span> tokens::LIGHT,
     }
 }</pre>
     </figure>
@@ -304,10 +308,10 @@ RELEASE = <span class="n">2</span>
       <pre class="code"><span class="c">// pin the tag, not the branch</span>
 <span class="k">package</span> hex
 
-<span class="k">const</span> Release = <span class="n">2</span>
+<span class="k">const</span> <span class="v">Release</span> <span class="o">=</span> <span class="n">2</span>
 
-<span class="k">func</span> <span class="f">Scheme</span>(tier <span class="t">string</span>) <span class="t">Palette</span> {
-  <span class="k">if</span> tier == <span class="s">"dark"</span> {
+<span class="k">func</span> <span class="f">Scheme</span>(<span class="v">tier</span> <span class="t">string</span>) <span class="t">Palette</span> {
+  <span class="k">if</span> <span class="v">tier</span> <span class="o">==</span> <span class="s">"dark"</span> {
     <span class="k">return</span> tokens.Dark
   }
   <span class="k">return</span> tokens.Light
@@ -319,21 +323,22 @@ RELEASE = <span class="n">2</span>
 <span class="k">select</span> tier, released_at
 <span class="k">from</span> hex.releases
 <span class="k">where</span> tier <span class="k">in</span> (<span class="s">'dark'</span>, <span class="s">'light'</span>)
-  <span class="k">and</span> version &gt;= <span class="n">2</span>
+  <span class="k">and</span> version <span class="o">&gt;=</span> <span class="n">2</span>
 <span class="k">order by</span> released_at <span class="k">desc</span>;</pre>
     </figure>
     <figure>
       <figcaption>Shell</figcaption>
       <pre class="code"><span class="c"># pin the tag, not the branch</span>
-HEX_TAG=<span class="s">"v0.2.0"</span>
+<span class="v">HEX_TAG</span><span class="o">=</span><span class="s">"v0.2.0"</span>
 <span class="f">curl</span> <span class="k">--retry</span> <span class="n">3</span> -fsSL \
-  <span class="s">"https://example.test/$HEX_TAG"</span> \
+  <span class="s">"https://example.test/<span class="v">$HEX_TAG</span>"</span> \
   -o tokens.css
-<span class="f">printf</span> <span class="s">'linked %s\n'</span> <span class="s">"$HEX_TAG"</span></pre>
+<span class="f">printf</span> <span class="s">'linked %s\n'</span> <span class="s">"<span class="v">$HEX_TAG</span>"</span></pre>
     </figure>
   </div>
-  <p class="note">Keyword plum, string green, number amber, function periwinkle, type teal, comment
-  grey. Every hue is a <code>--code-*</code> constant; the swatches above read their live values.</p>
+  <p class="note">Comment lavender grey, keyword sage green, string leaf green, number bill amber,
+  function periwinkle, type pale periwinkle, operator lavender, variable near-white. Every hue is a
+  <code>--code-*</code> constant; the swatches above read their live values.</p>
 </section>
 
 <section>
