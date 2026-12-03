@@ -4,6 +4,8 @@ hex is a design language: a token layer, self-hosted fonts, and the rules that
 hold them together. This repository is the single definition. A host consumes a
 pinned tag.
 
+Read the primer live: https://darkmage.dev/hex/primer.html
+
 ## What's here
 
 | file | what it is |
