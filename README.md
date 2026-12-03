@@ -1,8 +1,10 @@
 # hex
 
-hex is a design language: a token layer, self-hosted fonts, and the rules that
-hold them together. This repository is the single definition. A host consumes a
-pinned tag.
+hex is a theme and a design system in one repository. The theme is a palette for
+code: two tiers, a dark code surface and six syntax hues. The design system is
+the token layer around it: spacing, type, shape, motion and the rules that hold
+them. Take the palette alone if that is all you need. A host consumes a pinned
+tag.
 
 Read the primer live: https://darkmage.dev/hex/primer.html
 
@@ -14,7 +16,7 @@ Read the primer live: https://darkmage.dev/hex/primer.html
 | `fonts.css` | the `@font-face` rules for Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and the Shade subset |
 | `fonts/` | the self-hosted variable fonts, latin, each beside its licence |
 | `DESIGN.md` | the contract: what each token means, and what a host may not do |
-| `primer.html` | a one-page primer: the palette, the seeds, the type and the contract, rendered from `tokens.css` |
+| `primer.html` | a one-page primer: the palette, six code samples, and the design system around them, rendered from `tokens.css` |
 | `LICENSE` | FSL-1.1-MIT, for `tokens.css` and `fonts.css` |
 
 ## Consuming it

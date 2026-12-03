@@ -33,12 +33,17 @@
     cursor:pointer; white-space:nowrap;
   }
   button:hover{background:var(--row-hover)}
-  h2{
+  h2.part{
+    font:600 var(--text-lg)/var(--leading-tight) var(--font-sans); letter-spacing:-.01em;
+    color:var(--text); margin:var(--space-6) 0 var(--space-3);
+    padding-top:var(--space-3); border-top:2px solid var(--accent);
+  }
+  h3{
     font:600 var(--text-2xs)/1 var(--font-mono); letter-spacing:.12em; text-transform:uppercase;
     color:var(--nav-muted); margin:var(--space-5) 0 var(--space-2);
     padding-bottom:var(--space-1); border-bottom:1px solid var(--border);
   }
-  h3{font:600 var(--text-2xs)/1.4 var(--font-mono); letter-spacing:.06em; color:var(--muted);
+  h4{font:600 var(--text-2xs)/1.4 var(--font-mono); letter-spacing:.06em; color:var(--muted);
      margin:var(--space-3) 0 var(--space-1); text-transform:uppercase}
   p{margin:0 0 var(--space-2); max-width:76ch}
   a{color:var(--link); text-decoration:none; border-bottom:1px solid var(--border-strong)}
@@ -91,6 +96,16 @@
     padding-right:var(--space-2); font-size:var(--text-xs); color:var(--muted);
   }
 
+  /* two layers */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-3); margin:0 0 var(--space-3)}
+  .layer{
+    background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:0 var(--radius-md) var(--radius-md) 0; padding:var(--space-3);
+  }
+  .layer .kicker{display:block; margin-bottom:var(--space-1)}
+  .layer .lead{font-size:var(--text-base); margin:var(--space-1) 0}
+  .layer p:last-child{margin-bottom:0}
+
   /* code */
   pre.code{
     margin:var(--space-2) 0; padding:var(--space-3);
@@ -104,6 +119,13 @@
   pre.code .f{color:var(--code-function)}
   pre.code .t{color:var(--code-type)}
   pre.code .c{color:var(--code-comment)}
+  .codegrid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2); margin:var(--space-2) 0}
+  .codegrid figure{margin:0; display:flex; flex-direction:column}
+  .codegrid figcaption{
+    font:600 var(--text-2xs)/1 var(--font-mono); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--nav-muted); margin-bottom:var(--space-1);
+  }
+  .codegrid pre.code{margin:0; flex:1; font-size:var(--text-2xs); line-height:1.55}
 
   /* spacing */
   .spacing{display:grid; grid-template-columns:92px 1fr 56px; gap:var(--space-1) var(--space-2); align-items:center; font:var(--text-2xs)/1 var(--font-mono); color:var(--muted)}
@@ -120,7 +142,7 @@
 
   footer{margin-top:var(--space-5); padding-top:var(--space-3); border-top:1px solid var(--border); font:var(--text-2xs)/1.6 var(--font-mono); color:var(--nav-muted)}
   @media (max-width:700px){
-    .two{grid-template-columns:1fr}
+    .two,.split,.codegrid{grid-template-columns:1fr}
     body{padding:var(--space-5) var(--space-4) var(--space-6)}
     header{flex-direction:column}
   }
@@ -129,7 +151,7 @@
     body{padding:0; font-size:9pt}
     main{max-width:none}
     .sw .chip,.dot,.spacing .bar,.ctl,pre.code{-webkit-print-color-adjust:exact; print-color-adjust:exact}
-    h1{font-size:20pt} h2{font-size:8pt} table{font-size:7.5pt}
+    h1{font-size:20pt} h2.part{font-size:14pt} h3{font-size:8pt} table{font-size:7.5pt}
     td.file,td.cav{font-size:7pt}
     button{display:none}
   }
@@ -141,34 +163,44 @@
 <header>
   <div>
     <div class="kicker">hex: theme primer</div>
-    <h1>One token layer, two tiers, no decoration</h1>
-    <p class="tag">hex is a dark-first theme, published as its own artifact. Colour, type,
-    spacing, shape, shadow and motion leave as custom properties, with the fonts beside them. A host
-    pins a tag and encodes the roles its own way.</p>
+    <h1>A theme for code, and a design system around it</h1>
+    <p class="tag">hex is two things in one repository. The theme is a palette for code: two tiers,
+    a dark code surface and six syntax hues. The design system is the layer around it: spacing, type,
+    shape, motion and the rules that hold them. Take either alone; the palette does not need the
+    rest.</p>
   </div>
   <button id="tier" type="button">light tier</button>
 </header>
 
-<section>
-  <h2>What it is</h2>
-  <p class="lead"><strong>One source:</strong> <code>tokens.css</code>. It carries values only.
-  There are no class names, no components, no JavaScript and no framework. A host maps the roles onto
-  its own surfaces, and the rules that bind the host live in <code>DESIGN.md</code>.</p>
-  <p>The dark tier sits on <code>:root</code>, so a host needs no attribute for it. The light tier
-  answers <code>html[data-theme="light"]</code>, and also <code>body[data-md-color-scheme="default"]</code>, the hook Material writes, so a Material
-  site needs no shim. Both tiers are first class.</p>
-  <p>This page is styled with the tokens it documents. Every hex value below is read from
-  <code>tokens.css</code> at load and again after a tier switch, so the primer cannot drift from the
-  values it shows. Open the file from the repository root so <code>tokens.css</code> and
-  <code>fonts/</code> resolve.</p>
+<section class="split">
+  <div class="layer">
+    <span class="kicker">The theme</span>
+    <p class="lead">A palette for code, in two tiers.</p>
+    <p><code>tokens.css</code> holds surfaces, text, status and six syntax hues on a dark code
+    surface. Take those values and nothing else: enough for a highlighter, an editor theme or a
+    terminal.</p>
+  </div>
+  <div class="layer">
+    <span class="kicker">The design system</span>
+    <p class="lead">The layer around the palette.</p>
+    <p>Spacing, type scale, radii, shadows, motion, and the contract that binds a host
+    (<code>DESIGN.md</code>). Values only: no classes, no components, no JavaScript. Nothing here is
+    needed to use the colours.</p>
+  </div>
 </section>
+<p class="note">Every value below is read from <code>tokens.css</code> at load and after a tier
+switch, so the primer cannot drift from the file it documents. This page is styled with those
+tokens. Open the file from the repository root so <code>tokens.css</code> and
+<code>fonts/</code> resolve.</p>
+
+<h2 class="part">The theme</h2>
 
 <section>
-  <h2>The palette</h2>
+  <h3>The palette</h3>
   <p>The tokens are roles, not decoration: a surface, a border, an accent, a status. The names below
   are the whole colour contract.</p>
 
-  <h3>Surfaces and chrome</h3>
+  <h4>Surfaces and chrome</h4>
   <div class="swatches">
     <div class="sw" data-token="--bg"><div class="chip" style="--t:var(--bg)"></div><div class="meta"><span class="name">--bg</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--nav-bg"><div class="chip" style="--t:var(--nav-bg)"></div><div class="meta"><span class="name">--nav-bg</span><span class="hex"></span></div></div>
@@ -186,7 +218,7 @@
     <div class="sw" data-token="--border-strong"><div class="chip" style="--t:var(--border-strong)"></div><div class="meta"><span class="name">--border-strong</span><span class="hex"></span></div></div>
   </div>
 
-  <h3>Text, brand and status</h3>
+  <h4>Text, brand and status</h4>
   <div class="swatches">
     <div class="sw" data-token="--text"><div class="chip" style="--t:var(--text)"></div><div class="meta"><span class="name">--text</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--muted"><div class="chip" style="--t:var(--muted)"></div><div class="meta"><span class="name">--muted</span><span class="hex"></span></div></div>
@@ -203,7 +235,7 @@
     <div class="sw" data-token="--tip-border"><div class="chip" style="--t:var(--tip-border)"></div><div class="meta"><span class="name">--tip-border</span><span class="hex"></span></div></div>
   </div>
 
-  <h3>Code surfaces: constants, not roles</h3>
+  <h4>Code surfaces: constants, not roles</h4>
   <div class="swatches">
     <div class="sw" data-token="--code-bg"><div class="chip" style="--t:var(--code-bg)"></div><div class="meta"><span class="name">--code-bg</span><span class="hex"></span></div></div>
     <div class="sw" data-token="--code-border"><div class="chip" style="--t:var(--code-border)"></div><div class="meta"><span class="name">--code-border</span><span class="hex"></span></div></div>
@@ -223,27 +255,89 @@
 </section>
 
 <section>
-  <h2>Code</h2>
-  <p>A code block is a surface of its own: dark in both tiers, with a small syntax mapping kept as
-  constants. It is the one place the page does not follow the tier, because a command must read the
-  same on a bright screen and on a printed page.</p>
-  <pre class="code"><span class="c">// pin the tag, not the branch</span>
-<span class="k">import</span> tokens <span class="k">from</span> <span class="s">"./hex/tokens.css"</span>;
+  <h3>Code</h3>
+  <p>A block is a surface of its own: dark in both tiers, with the six syntax hues kept as constants,
+  so a snippet reads the same anywhere. A host's highlighter may map them differently.</p>
+  <div class="codegrid">
+    <figure>
+      <figcaption>TypeScript</figcaption>
+      <pre class="code"><span class="c">// pin the tag, not the branch</span>
+<span class="k">import</span> tokens <span class="k">from</span> <span class="s">"./hex"</span>;
 
 <span class="k">type</span> <span class="t">Tier</span> = <span class="s">"dark"</span> | <span class="s">"light"</span>;
 
 <span class="k">const</span> RELEASE = <span class="n">2</span>;
 
-<span class="k">export</span> <span class="k">function</span> <span class="f">scheme</span>(tier: <span class="t">Tier</span>): <span class="t">string</span> {
-  <span class="k">return</span> tier === <span class="s">"dark"</span> ? tokens.dark : tokens.light;
+<span class="k">export</span> <span class="k">function</span> <span class="f">scheme</span>(tier: <span class="t">Tier</span>) {
+  <span class="k">const</span> dark = tier === <span class="s">"dark"</span>;
+  <span class="k">return</span> dark ? tokens.dark : tokens.light;
 }</pre>
+    </figure>
+    <figure>
+      <figcaption>Python</figcaption>
+      <pre class="code"><span class="c"># pin the tag, not the branch</span>
+<span class="k">from</span> hex <span class="k">import</span> tokens
+
+RELEASE = <span class="n">2</span>
+
+<span class="k">def</span> <span class="f">scheme</span>(tier: <span class="t">str</span>) -&gt; <span class="t">dict</span>[<span class="t">str</span>, <span class="t">str</span>]:
+    <span class="k">if</span> tier == <span class="s">"dark"</span>:
+        <span class="k">return</span> tokens.dark
+    <span class="k">return</span> tokens.light</pre>
+    </figure>
+    <figure>
+      <figcaption>Rust</figcaption>
+      <pre class="code"><span class="c">// pin the tag, not the branch</span>
+<span class="k">use</span> hex::tokens;
+
+<span class="k">const</span> RELEASE: <span class="t">u8</span> = <span class="n">2</span>;
+
+<span class="k">fn</span> <span class="f">scheme</span>(tier: &amp;<span class="t">str</span>) -&gt; &amp;<span class="t">Palette</span> {
+    <span class="k">match</span> tier {
+        <span class="s">"dark"</span> =&gt; tokens::DARK,
+        _ =&gt; tokens::LIGHT,
+    }
+}</pre>
+    </figure>
+    <figure>
+      <figcaption>Go</figcaption>
+      <pre class="code"><span class="c">// pin the tag, not the branch</span>
+<span class="k">package</span> hex
+
+<span class="k">const</span> Release = <span class="n">2</span>
+
+<span class="k">func</span> <span class="f">Scheme</span>(tier <span class="t">string</span>) <span class="t">Palette</span> {
+  <span class="k">if</span> tier == <span class="s">"dark"</span> {
+    <span class="k">return</span> tokens.Dark
+  }
+  <span class="k">return</span> tokens.Light
+}</pre>
+    </figure>
+    <figure>
+      <figcaption>SQL</figcaption>
+      <pre class="code"><span class="c">-- pin the tag, not the branch</span>
+<span class="k">select</span> tier, released_at
+<span class="k">from</span> hex.releases
+<span class="k">where</span> tier <span class="k">in</span> (<span class="s">'dark'</span>, <span class="s">'light'</span>)
+  <span class="k">and</span> version &gt;= <span class="n">2</span>
+<span class="k">order by</span> released_at <span class="k">desc</span>;</pre>
+    </figure>
+    <figure>
+      <figcaption>Shell</figcaption>
+      <pre class="code"><span class="c"># pin the tag, not the branch</span>
+HEX_TAG=<span class="s">"v0.2.0"</span>
+<span class="f">curl</span> <span class="k">--retry</span> <span class="n">3</span> -fsSL \
+  <span class="s">"https://example.test/$HEX_TAG"</span> \
+  -o tokens.css
+<span class="f">printf</span> <span class="s">'linked %s\n'</span> <span class="s">"$HEX_TAG"</span></pre>
+    </figure>
+  </div>
   <p class="note">Keyword plum, string green, number amber, function periwinkle, type teal, comment
-  grey. Every hue is a <code>--code-*</code> constant, so switch the tier above and the block holds.
-  A host's highlighter may map them differently.</p>
+  grey. Every hue is a <code>--code-*</code> constant; the swatches above read their live values.</p>
 </section>
 
 <section>
-  <h2>Where the colours come from</h2>
+  <h3>Where the colours come from</h3>
   <p>The palette is seeded from a mallard. The bird supplies the brand, the dark neutrals and the
   status hues. Every seed takes a role; none of them becomes a second accent.</p>
   <div class="seeds">
@@ -259,8 +353,10 @@
   emphasis. A passing check, a destructive badge and a link each get their own role.</p></div>
 </section>
 
+<h2 class="part">The design system</h2>
+
 <section>
-  <h2>Typography</h2>
+  <h3>Typography</h3>
   <p><b>Suggested pairing:</b> one sans for UI and prose, one mono for commands and identifiers, both
   self-hosted, variable and from the same family: <b>Atkinson Hyperlegible Next</b> and
   <b>Atkinson Hyperlegible Mono</b>, SIL OFL. The same design doctrine, so the two agree instead of
@@ -299,7 +395,7 @@
 
 
 <section>
-  <h2>Shape, spacing and density</h2>
+  <h3>Shape, spacing and density</h3>
   <p>Spacing comes from one scale. No raw pixel in a margin, a padding or a gap.
   <code>--space-hair</code> is the sub-scale gap below <code>--space-1</code>.</p>
   <div class="spacing">
@@ -332,7 +428,7 @@
 
 <section class="two">
   <div>
-    <h2>The contract</h2>
+    <h3>The contract</h3>
     <ul>
       <li><b>Use the tokens.</b> No raw hex, no raw pixel in margin, padding or gap, no invented
       duration or shadow.</li>
@@ -346,7 +442,7 @@
     </ul>
   </div>
   <div>
-    <h2>To change it</h2>
+    <h3>To change it</h3>
     <ul>
       <li>Decide the role, then change the value in both tiers.</li>
       <li>Update <code>DESIGN.md</code> in the same commit as the token.</li>
@@ -360,9 +456,12 @@
 </section>
 
 <section>
-  <h2>Consuming it</h2>
+  <h3>Consuming it</h3>
   <p>Fetch the pinned tag from the releases, then link the fonts stylesheet first. Both files sit
   beside a <code>fonts/</code> directory, which <code>fonts.tar.gz</code> unpacks to one.</p>
+  <p>The dark tier sits on <code>:root</code>, so a host needs no attribute for it. The light tier
+  answers <code>html[data-theme="light"]</code>, and the hook Material writes,
+  <code>body[data-md-color-scheme="default"]</code>.</p>
   <pre class="code">&lt;link rel="stylesheet" href="hex/fonts.css"&gt;
 &lt;link rel="stylesheet" href="hex/tokens.css"&gt;</pre>
   <p>Style a surface from the roles. No literal colour goes in a host stylesheet.</p>
